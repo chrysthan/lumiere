@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LUMIÈRE – Beauty & Fragrance</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --charcoal: #1c1c1c;
+    --rose: #d4607a;
+    --blush: #f2c4ce;
+    --champagne: #f0e6d3;
+    --nude: #e8d5c4;
+    --gold: #c9a96e;
+    --white: #fefefe;
+    --soft: #faf5f7;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--black); color: var(--white); overflow-x: hidden; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.4rem 5rem;
+    background: rgba(10,10,10,0.9); backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(201,169,110,0.15);
+  }
+  .logo { font-family: 'Playfair Display', serif; font-size: 1.7rem; font-weight: 400; letter-spacing: 0.2em; color: var(--white); text-decoration: none; }
+  .logo span { color: var(--gold); }
+  nav ul { list-style: none; display: flex; gap: 2.5rem; }
+  nav ul a { font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.6); text-decoration: none; transition: color 0.3s; }
+  nav ul a:hover { color: var(--gold); }
+  .nav-actions { display: flex; gap: 1.2rem; align-items: center; }
+  .nav-icon { background: none; border: none; color: rgba(255,255,255,0.7); font-size: 1.1rem; cursor: pointer; transition: color 0.3s; }
+  .nav-icon:hover { color: var(--gold); }
+  .nav-shop { background: var(--rose); color: #fff; padding: 0.6rem 1.6rem; font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; border: none; cursor: pointer; transition: all 0.3s; font-family: 'DM Sans', sans-serif; text-decoration: none; }
+  .nav-shop:hover { background: var(--gold); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+    text-align: center;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 80% at 50% 50%, rgba(212,96,122,0.12), transparent 70%),
+                radial-gradient(ellipse 60% 60% at 80% 20%, rgba(201,169,110,0.08), transparent 60%),
+                var(--black);
+  }
+  .hero-particles {
+    position: absolute; inset: 0; pointer-events: none;
+  }
+  .particle {
+    position: absolute; border-radius: 50%;
+    animation: float linear infinite;
+    background: var(--gold); opacity: 0.15;
+  }
+  @keyframes float {
+    0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.15; }
+    90% { opacity: 0.08; }
+    100% { transform: translateY(-100px) rotate(720deg); opacity: 0; }
+  }
+  .hero-content { position: relative; z-index: 2; max-width: 800px; padding: 2rem; }
+  .hero-tag { font-size: 0.72rem; letter-spacing: 0.35em; text-transform: uppercase; color: var(--gold); display: block; margin-bottom: 2rem; }
+  .hero-title { font-family: 'Playfair Display', serif; font-size: clamp(3.5rem, 7vw, 7rem); font-weight: 400; line-height: 1.0; margin-bottom: 1.5rem; }
+  .hero-title em { font-style: italic; color: var(--rose); display: block; }
+  .hero-sub { font-size: 1rem; line-height: 1.8; color: rgba(255,255,255,0.55); max-width: 480px; margin: 0 auto 3rem; font-weight: 300; }
+  .hero-btns { display: flex; gap: 1.2rem; justify-content: center; margin-bottom: 5rem; }
+  .btn-rose { background: var(--rose); color: #fff; padding: 1.1rem 2.5rem; font-family: 'DM Sans', sans-serif; font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; border: none; cursor: pointer; transition: all 0.3s; text-decoration: none; }
+  .btn-rose:hover { background: var(--gold); transform: translateY(-2px); }
+  .btn-outline { background: transparent; color: var(--white); padding: 1.1rem 2.5rem; font-family: 'DM Sans', sans-serif; font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; border: 1px solid rgba(255,255,255,0.3); cursor: pointer; transition: all 0.3s; text-decoration: none; }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+  .hero-stats { display: flex; gap: 4rem; justify-content: center; }
+  .stat { text-align: center; }
+  .stat-num { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 400; color: var(--gold); display: block; }
+  .stat-label { font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.4); }
+
+  /* RIBBON */
+  .ribbon { background: var(--rose); padding: 0.8rem 0; overflow: hidden; display: flex; }
+  .ribbon-track { display: flex; gap: 3rem; animation: marquee 18s linear infinite; white-space: nowrap; }
+  .ribbon-track span { font-size: 0.72rem; letter-spacing: 0.25em; text-transform: uppercase; color: rgba(255,255,255,0.9); }
+  .ribbon-track .dot { opacity: 0.5; }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* SECTIONS */
+  section { padding: 7rem 5rem; }
+
+  .stag { font-size: 0.7rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); display: block; margin-bottom: 1rem; }
+  .stitle { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 4vw, 3.5rem); font-weight: 400; line-height: 1.1; }
+  .stitle em { font-style: italic; color: var(--rose); }
+
+  /* CATEGORIES */
+  .categories { background: var(--charcoal); }
+  .cat-header { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 4rem; }
+  .view-all { font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); text-decoration: none; border-bottom: 1px solid rgba(201,169,110,0.4); padding-bottom: 2px; }
+
+  .cat-strip { display: flex; gap: 1.5rem; overflow-x: auto; padding-bottom: 1rem; }
+  .cat-strip::-webkit-scrollbar { height: 2px; }
+  .cat-strip::-webkit-scrollbar-thumb { background: var(--rose); }
+  .cat-pill {
+    flex: 0 0 auto;
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08);
+    padding: 2.5rem 2rem; text-align: center; cursor: pointer;
+    transition: all 0.3s; min-width: 160px;
+    position: relative; overflow: hidden;
+  }
+  .cat-pill:hover, .cat-pill.active { background: var(--rose); border-color: var(--rose); }
+  .cat-pill .icon { font-size: 2rem; margin-bottom: 0.8rem; display: block; }
+  .cat-pill .name { font-size: 0.8rem; letter-spacing: 0.15em; text-transform: uppercase; font-weight: 500; display: block; margin-bottom: 0.3rem; }
+  .cat-pill .count { font-size: 0.7rem; color: rgba(255,255,255,0.5); }
+  .cat-pill:hover .count, .cat-pill.active .count { color: rgba(255,255,255,0.8); }
+
+  /* PRODUCTS */
+  .products-section { background: var(--black); }
+  .product-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin-top: 4rem; }
+  .prod-card {
+    background: var(--charcoal); cursor: pointer;
+    transition: transform 0.4s, box-shadow 0.4s;
+    position: relative; overflow: hidden;
+  }
+  .prod-card:hover { transform: translateY(-8px); box-shadow: 0 30px 80px rgba(212,96,122,0.2); }
+  .prod-img { position: relative; aspect-ratio: 1; overflow: hidden; }
+  .prod-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s; }
+  .prod-card:hover .prod-img img { transform: scale(1.08); }
+  .prod-overlay {
+    position: absolute; inset: 0;
+    background: rgba(10,10,10,0.5);
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .prod-card:hover .prod-overlay { opacity: 1; }
+  .quick-add {
+    background: var(--rose); color: #fff;
+    padding: 0.8rem 1.5rem;
+    font-family: 'DM Sans', sans-serif; font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase;
+    border: none; cursor: pointer; transition: background 0.3s;
+  }
+  .quick-add:hover { background: var(--gold); }
+  .prod-badge {
+    position: absolute; top: 1rem; left: 1rem;
+    font-size: 0.62rem; letter-spacing: 0.15em; text-transform: uppercase;
+    padding: 0.3rem 0.7rem;
+  }
+  .badge-new { background: var(--gold); color: var(--black); }
+  .badge-sale { background: var(--rose); color: #fff; }
+  .badge-limited { background: transparent; border: 1px solid rgba(255,255,255,0.5); color: #fff; }
+  .prod-info { padding: 1.5rem; }
+  .prod-cat { font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.4rem; }
+  .prod-name { font-family: 'Playfair Display', serif; font-size: 1.05rem; font-weight: 400; margin-bottom: 0.6rem; color: var(--white); }
+  .prod-desc { font-size: 0.82rem; color: rgba(255,255,255,0.45); line-height: 1.6; margin-bottom: 1rem; font-weight: 300; }
+  .prod-footer { display: flex; align-items: center; justify-content: space-between; }
+  .prod-price { font-size: 1.05rem; font-weight: 500; color: var(--rose); }
+  .prod-price .old { font-size: 0.85rem; color: rgba(255,255,255,0.3); text-decoration: line-through; margin-right: 0.4rem; font-weight: 300; }
+  .star-mini { color: var(--gold); font-size: 0.7rem; }
+  .wish-btn { background: none; border: 1px solid rgba(255,255,255,0.15); color: rgba(255,255,255,0.4); width: 36px; height: 36px; cursor: pointer; transition: all 0.3s; display: flex; align-items: center; justify-content: center; }
+  .wish-btn:hover { border-color: var(--rose); color: var(--rose); }
+
+  /* PERFUME FEATURE */
+  .perfume-feature {
+    background: var(--charcoal);
+    display: grid; grid-template-columns: 1fr 1fr; gap: 0; min-height: 600px;
+    padding: 0;
+  }
+  .pf-content {
+    padding: 6rem;
+    display: flex; flex-direction: column; justify-content: center;
+    background: linear-gradient(135deg, #1c1c1c, #0d0d0d);
+  }
+  .pf-tag { font-size: 0.7rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.5rem; }
+  .pf-title { font-family: 'Playfair Display', serif; font-size: 3.5rem; font-weight: 400; line-height: 1.1; margin-bottom: 1.5rem; }
+  .pf-title em { font-style: italic; color: var(--rose); }
+  .pf-notes { display: flex; flex-direction: column; gap: 1rem; margin-bottom: 2.5rem; }
+  .note-row { display: flex; align-items: center; gap: 1rem; }
+  .note-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); }
+  .note-text { font-size: 0.85rem; color: rgba(255,255,255,0.6); }
+  .note-text strong { color: var(--white); }
+  .pf-price { display: flex; align-items: center; gap: 2rem; margin-bottom: 2.5rem; }
+  .pf-price .price { font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--gold); }
+  .pf-price .size { font-size: 0.78rem; color: rgba(255,255,255,0.4); letter-spacing: 0.1em; text-transform: uppercase; }
+  .pf-image {
+    position: relative; overflow: hidden;
+    background: linear-gradient(135deg, #2a1520, #1a0d12);
+  }
+  .pf-image img { width: 100%; height: 100%; object-fit: cover; }
+  .pf-glow {
+    position: absolute; inset: 0;
+    background: radial-gradient(circle at 50% 60%, rgba(212,96,122,0.2), transparent 70%);
+  }
+
+  /* BESTSELLERS STRIP */
+  .bestsellers { background: var(--soft); padding: 5rem; }
+  .bs-header { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 3rem; }
+  .bs-header .stag { color: var(--rose); }
+  .bs-header .stitle { color: var(--black); }
+  .bs-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; }
+  .bs-card {
+    background: var(--white);
+    padding: 2rem; text-align: center;
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+  }
+  .bs-card:hover { transform: translateY(-6px); box-shadow: 0 20px 60px rgba(212,96,122,0.12); }
+  .bs-num { font-family: 'Playfair Display', serif; font-size: 3rem; font-weight: 400; color: rgba(212,96,122,0.1); margin-bottom: -1rem; }
+  .bs-img { width: 120px; height: 120px; margin: 0 auto 1.5rem; background: var(--soft); border-radius: 50%; overflow: hidden; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; }
+  .bs-img img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+  .bs-card h4 { font-family: 'Playfair Display', serif; font-size: 1rem; color: var(--black); margin-bottom: 0.3rem; }
+  .bs-card .brand { font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--rose); margin-bottom: 0.8rem; }
+  .bs-card .price { font-size: 1rem; font-weight: 500; color: var(--charcoal); }
+  .bs-card .stars { color: var(--gold); font-size: 0.75rem; margin-bottom: 0.5rem; }
+
+  /* RITUAL */
+  .ritual {
+    background: var(--black);
+    display: grid; grid-template-columns: 1fr 1fr; gap: 0; padding: 0;
+  }
+  .ritual-img {
+    position: relative; min-height: 500px; overflow: hidden;
+    background: linear-gradient(135deg, #1a1010, #0a0606);
+  }
+  .ritual-img img { width: 100%; height: 100%; object-fit: cover; }
+  .ritual-img-overlay { position: absolute; inset: 0; background: linear-gradient(to right, transparent, rgba(10,10,10,0.5)); }
+  .ritual-content {
+    padding: 6rem 5rem;
+    display: flex; flex-direction: column; justify-content: center;
+    background: var(--charcoal);
+  }
+  .ritual-content .stag { margin-bottom: 1.2rem; }
+  .ritual-content .stitle { margin-bottom: 2rem; }
+  .ritual-steps { display: flex; flex-direction: column; gap: 1.8rem; margin-bottom: 2.5rem; }
+  .step { display: flex; gap: 1.5rem; align-items: flex-start; }
+  .step-num { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--rose); opacity: 0.5; flex: 0 0 auto; }
+  .step-text h5 { font-size: 0.9rem; font-weight: 500; margin-bottom: 0.3rem; color: var(--white); }
+  .step-text p { font-size: 0.82rem; color: rgba(255,255,255,0.45); line-height: 1.6; font-weight: 300; }
+
+  /* REVIEWS */
+  .reviews { background: var(--charcoal); }
+  .review-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 4rem; }
+  .rev-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.06); padding: 2.5rem; }
+  .rev-stars { color: var(--gold); font-size: 0.9rem; letter-spacing: 3px; margin-bottom: 1.2rem; }
+  .rev-text { font-family: 'Playfair Display', serif; font-size: 1rem; font-style: italic; color: rgba(255,255,255,0.75); line-height: 1.8; margin-bottom: 1.8rem; }
+  .rev-author { display: flex; align-items: center; gap: 1rem; }
+  .rev-av { width: 40px; height: 40px; border-radius: 50%; background: var(--rose); display: flex; align-items: center; justify-content: center; font-size: 0.85rem; font-weight: 500; overflow: hidden; }
+  .rev-av img { width: 100%; height: 100%; object-fit: cover; }
+  .rev-name { font-size: 0.85rem; font-weight: 500; display: block; color: var(--white); }
+  .rev-sub { font-size: 0.7rem; color: var(--gold); letter-spacing: 0.1em; text-transform: uppercase; }
+  .rev-product { font-size: 0.72rem; color: rgba(255,255,255,0.3); margin-top: 0.2rem; }
+
+  /* BANNER */
+  .promo-banner {
+    background: linear-gradient(135deg, var(--rose), #8b2252);
+    padding: 5rem;
+    display: flex; align-items: center; justify-content: space-between; gap: 3rem;
+  }
+  .promo-banner h2 { font-family: 'Playfair Display', serif; font-size: 2.8rem; font-weight: 400; color: #fff; line-height: 1.2; }
+  .promo-banner p { color: rgba(255,255,255,0.8); font-size: 0.92rem; margin-top: 0.5rem; }
+  .promo-input-wrap { display: flex; flex: 0 0 420px; }
+  .promo-input-wrap input { flex: 1; padding: 1.1rem 1.5rem; background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.25); color: #fff; font-family: 'DM Sans', sans-serif; font-size: 0.9rem; outline: none; }
+  .promo-input-wrap input::placeholder { color: rgba(255,255,255,0.6); }
+  .promo-input-wrap button { background: var(--black); color: #fff; border: none; padding: 1.1rem 2rem; font-family: 'DM Sans', sans-serif; font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; cursor: pointer; transition: background 0.3s; white-space: nowrap; }
+  .promo-input-wrap button:hover { background: var(--gold); }
+
+  /* FOOTER */
+  footer { background: #050505; padding: 5rem 5rem 2rem; color: rgba(255,255,255,0.4); }
+  .footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 4rem; margin-bottom: 4rem; }
+  .fb .logo { color: var(--white); display: block; margin-bottom: 1.2rem; }
+  .fb p { font-size: 0.85rem; line-height: 1.8; font-weight: 300; }
+  .fc h5 { font-size: 0.68rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.5rem; }
+  .fc ul { list-style: none; }
+  .fc li { margin-bottom: 0.7rem; }
+  .fc a { font-size: 0.85rem; color: rgba(255,255,255,0.4); text-decoration: none; transition: color 0.3s; }
+  .fc a:hover { color: var(--rose); }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,0.07); padding-top: 2rem; display: flex; justify-content: space-between; font-size: 0.75rem; }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+  .hero-content > * { animation: fadeUp 0.9s ease forwards; opacity: 0; }
+  .hero-content > *:nth-child(1) { animation-delay: 0.1s; }
+  .hero-content > *:nth-child(2) { animation-delay: 0.25s; }
+  .hero-content > *:nth-child(3) { animation-delay: 0.4s; }
+  .hero-content > *:nth-child(4) { animation-delay: 0.55s; }
+  .hero-content > *:nth-child(5) { animation-delay: 0.7s; }
+
+  @media (max-width: 900px) {
+    nav { padding: 1rem 2rem; }
+    nav ul { display: none; }
+    section { padding: 4rem 2rem; }
+    .product-grid { grid-template-columns: repeat(2, 1fr); }
+    .perfume-feature { grid-template-columns: 1fr; }
+    .pf-content { padding: 4rem 2rem; }
+    .bs-grid { grid-template-columns: repeat(2, 1fr); }
+    .ritual { grid-template-columns: 1fr; }
+    .review-grid { grid-template-columns: 1fr; }
+    .promo-banner { flex-direction: column; padding: 3rem 2rem; }
+    .promo-input-wrap { flex: none; width: 100%; }
+    .footer-top { grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .bestsellers { padding: 4rem 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">LUM<span>I</span>ÈRE</a>
+  <ul>
+    <li><a href="#makeup">Makeup</a></li>
+    <li><a href="#perfume">Fragrance</a></li>
+    <li><a href="#skincare">Skincare</a></li>
+    <li><a href="#about">About</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="nav-icon" title="Search">🔍</button>
+    <button class="nav-icon" title="Wishlist">♡</button>
+    <a href="#products" class="nav-shop">Shop Now</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-particles" id="particles"></div>
+  <div class="hero-content">
+    <span class="hero-tag">✦ New Collection — Autumn/Winter 2025</span>
+    <h1 class="hero-title">Beauty is<br><em>Your Power</em></h1>
+    <p class="hero-sub">Luxury cosmetics, fragrances, and skincare crafted for women who know exactly who they are. Premium formulas, iconic results.</p>
+    <div class="hero-btns">
+      <a href="#products" class="btn-rose">Explore Collection</a>
+      <a href="#perfume" class="btn-outline">Signature Scents</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num">500+</span><span class="stat-label">Products</span></div>
+      <div class="stat"><span class="stat-num">50K+</span><span class="stat-label">Happy Clients</span></div>
+      <div class="stat"><span class="stat-num">100%</span><span class="stat-label">Cruelty Free</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- RIBBON -->
+<div class="ribbon">
+  <div class="ribbon-track">
+    <span>Cruelty Free</span><span class="dot"> · </span>
+    <span>Vegan Formulas</span><span class="dot"> · </span>
+    <span>Dermatologist Tested</span><span class="dot"> · </span>
+    <span>Free Shipping €50+</span><span class="dot"> · </span>
+    <span>Gift Wrapping Available</span><span class="dot"> · </span>
+    <span>New Arrivals Weekly</span><span class="dot"> · </span>
+    <span>Cruelty Free</span><span class="dot"> · </span>
+    <span>Vegan Formulas</span><span class="dot"> · </span>
+    <span>Dermatologist Tested</span><span class="dot"> · </span>
+    <span>Free Shipping €50+</span><span class="dot"> · </span>
+    <span>Gift Wrapping Available</span><span class="dot"> · </span>
+    <span>New Arrivals Weekly</span><span class="dot"> · </span>
+  </div>
+</div>
+
+<!-- CATEGORIES -->
+<section class="categories" id="makeup">
+  <div class="cat-header">
+    <div>
+      <span class="stag">Browse By Category</span>
+      <h2 class="stitle">Find Your <em>Ritual</em></h2>
+    </div>
+    <a href="#" class="view-all">All Categories →</a>
+  </div>
+  <div class="cat-strip">
+    <div class="cat-pill active">
+      <span class="icon">💄</span>
+      <span class="name">Lips</span>
+      <span class="count">86 items</span>
+    </div>
+    <div class="cat-pill">
+      <span class="icon">👁️</span>
+      <span class="name">Eyes</span>
+      <span class="count">112 items</span>
+    </div>
+    <div class="cat-pill">
+      <span class="icon">✨</span>
+      <span class="name">Foundation</span>
+      <span class="count">54 items</span>
+    </div>
+    <div class="cat-pill">
+      <span class="icon">🌸</span>
+      <span class="name">Blush</span>
+      <span class="count">38 items</span>
+    </div>
+    <div class="cat-pill">
+      <span class="icon">🌿</span>
+      <span class="name">Skincare</span>
+      <span class="count">145 items</span>
+    </div>
+    <div class="cat-pill">
+      <span class="icon">🫧</span>
+      <span class="name">Cleansers</span>
+      <span class="count">42 items</span>
+    </div>
+    <div class="cat-pill">
+      <span class="icon">🌹</span>
+      <span class="name">Perfume</span>
+      <span class="count">67 items</span>
+    </div>
+    <div class="cat-pill">
+      <span class="icon">💅</span>
+      <span class="name">Nails</span>
+      <span class="count">93 items</span>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products-section" id="products">
+  <div style="display:flex;align-items:flex-end;justify-content:space-between;">
+    <div>
+      <span class="stag">Handpicked Bestsellers</span>
+      <h2 class="stitle">Must-Have <em>Products</em></h2>
+    </div>
+    <a href="#" class="view-all" style="color:var(--gold)">View All →</a>
+  </div>
+  <div class="product-grid">
+
+    <div class="prod-card">
+      <div class="prod-img">
+        <img src="https://images.unsplash.com/photo-1612817288484-6f916006741a?w=400&q=80" alt="Velvet Lipstick">
+        <span class="prod-badge badge-new">New</span>
+        <div class="prod-overlay"><button class="quick-add" onclick="addToCart(this)">Quick Add</button></div>
+      </div>
+      <div class="prod-info">
+        <div class="prod-cat">Lips</div>
+        <div class="prod-name">Velvet Matte Lipstick</div>
+        <div class="prod-desc">Long-wearing formula in 24 shades. Up to 12 hours of colour.</div>
+        <div class="prod-footer">
+          <span class="prod-price">€ 28.00</span>
+          <span class="star-mini">★ 4.9</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="prod-card">
+      <div class="prod-img">
+        <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=400&q=80" alt="Eyeshadow Palette">
+        <span class="prod-badge badge-sale">Sale</span>
+        <div class="prod-overlay"><button class="quick-add" onclick="addToCart(this)">Quick Add</button></div>
+      </div>
+      <div class="prod-info">
+        <div class="prod-cat">Eyes</div>
+        <div class="prod-name">Smoky Eye Palette – Nude</div>
+        <div class="prod-desc">18 richly pigmented shades. Matte, shimmer & glitter finishes.</div>
+        <div class="prod-footer">
+          <span class="prod-price"><span class="old">€ 65.00</span>€ 49.00</span>
+          <span class="star-mini">★ 4.8</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="prod-card">
+      <div class="prod-img">
+        <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=400&q=80" alt="Foundation">
+        <span class="prod-badge badge-limited">Limited</span>
+        <div class="prod-overlay"><button class="quick-add" onclick="addToCart(this)">Quick Add</button></div>
+      </div>
+      <div class="prod-info">
+        <div class="prod-cat">Foundation</div>
+        <div class="prod-name">Satin Glow Foundation</div>
+        <div class="prod-desc">SPF 30, 36 shades. Buildable coverage, natural finish.</div>
+        <div class="prod-footer">
+          <span class="prod-price">€ 42.00</span>
+          <span class="star-mini">★ 4.7</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="prod-card">
+      <div class="prod-img">
+        <img src="https://images.unsplash.com/photo-1630893075199-dea19e2c5af6?w=400&q=80" alt="Mascara">
+        <div class="prod-overlay"><button class="quick-add" onclick="addToCart(this)">Quick Add</button></div>
+      </div>
+      <div class="prod-info">
+        <div class="prod-cat">Eyes</div>
+        <div class="prod-name">Volume Noir Mascara</div>
+        <div class="prod-desc">Dramatic volume & length. Smudge-proof, 24hr wear.</div>
+        <div class="prod-footer">
+          <span class="prod-price">€ 22.00</span>
+          <span class="star-mini">★ 4.9</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="prod-card">
+      <div class="prod-img">
+        <img src="https://images.unsplash.com/photo-1617897903246-719242758050?w=400&q=80" alt="Highlighter">
+        <span class="prod-badge badge-new">New</span>
+        <div class="prod-overlay"><button class="quick-add" onclick="addToCart(this)">Quick Add</button></div>
+      </div>
+      <div class="prod-info">
+        <div class="prod-cat">Complexion</div>
+        <div class="prod-name">Celestial Highlighter</div>
+        <div class="prod-desc">Blinding glow in 6 shades. Micro-fine pigment technology.</div>
+        <div class="prod-footer">
+          <span class="prod-price">€ 35.00</span>
+          <span class="star-mini">★ 4.8</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="prod-card">
+      <div class="prod-img">
+        <img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=400&q=80" alt="Serum">
+        <div class="prod-overlay"><button class="quick-add" onclick="addToCart(this)">Quick Add</button></div>
+      </div>
+      <div class="prod-info">
+        <div class="prod-cat">Skincare</div>
+        <div class="prod-name">Vitamin C Radiance Serum</div>
+        <div class="prod-desc">20% Vitamin C complex. Brightens, firms, protects.</div>
+        <div class="prod-footer">
+          <span class="prod-price">€ 58.00</span>
+          <span class="star-mini">★ 4.9</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="prod-card">
+      <div class="prod-img">
+        <img src="https://images.unsplash.com/photo-1586495777744-4e6232c8c5a8?w=400&q=80" alt="Blush">
+        <span class="prod-badge badge-sale">Sale</span>
+        <div class="prod-overlay"><button class="quick-add" onclick="addToCart(this)">Quick Add</button></div>
+      </div>
+      <div class="prod-info">
+        <div class="prod-cat">Cheeks</div>
+        <div class="prod-name">Cherry Blossom Blush</div>
+        <div class="prod-desc">Silky pigments, natural flush effect. 8 buildable shades.</div>
+        <div class="prod-footer">
+          <span class="prod-price"><span class="old">€ 32.00</span>€ 24.00</span>
+          <span class="star-mini">★ 4.7</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="prod-card">
+      <div class="prod-img">
+        <img src="https://images.unsplash.com/photo-1619451683836-77a1e66e3c95?w=400&q=80" alt="Perfume">
+        <span class="prod-badge badge-limited">Limited</span>
+        <div class="prod-overlay"><button class="quick-add" onclick="addToCart(this)">Quick Add</button></div>
+      </div>
+      <div class="prod-info">
+        <div class="prod-cat">Fragrance</div>
+        <div class="prod-name">Rose Oud Eau de Parfum</div>
+        <div class="prod-desc">Luxurious rose & oud blend. 8–10 hour sillage. 50ml.</div>
+        <div class="prod-footer">
+          <span class="prod-price">€ 115.00</span>
+          <span class="star-mini">★ 5.0</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PERFUME FEATURE -->
+<section class="perfume-feature" id="perfume">
+  <div class="pf-content">
+    <p class="pf-tag">✦ Signature Collection</p>
+    <h2 class="pf-title">The Scent<br>of <em>Desire</em></h2>
+    <div class="pf-notes">
+      <div class="note-row"><div class="note-dot"></div><span class="note-text"><strong>Top notes:</strong> Bergamot, Pink Pepper, Mandarin</span></div>
+      <div class="note-row"><div class="note-dot"></div><span class="note-text"><strong>Heart notes:</strong> Damask Rose, Jasmine, Iris</span></div>
+      <div class="note-row"><div class="note-dot"></div><span class="note-text"><strong>Base notes:</strong> Oud, Amber, White Musk, Sandalwood</span></div>
+    </div>
+    <div class="pf-price">
+      <span class="price">€ 148.00</span>
+      <span class="size">100 ml EDP</span>
+    </div>
+    <a href="#" class="btn-rose" style="display:inline-block">Shop Fragrances</a>
+  </div>
+  <div class="pf-image">
+    <img src="https://images.unsplash.com/photo-1541643600914-78b084683702?w=700&q=80" alt="Luxury Perfume">
+    <div class="pf-glow"></div>
+  </div>
+</section>
+
+<!-- BESTSELLERS -->
+<section class="bestsellers">
+  <div class="bs-header">
+    <div>
+      <span class="stag" style="color:var(--rose)">Customer Favourites</span>
+      <h2 class="stitle" style="color:var(--black)">All-Time <em style="color:var(--rose)">Bestsellers</em></h2>
+    </div>
+    <a href="#" class="view-all" style="color:var(--rose);border-color:var(--rose)">See All →</a>
+  </div>
+  <div class="bs-grid">
+    <div class="bs-card">
+      <div class="bs-num">01</div>
+      <div class="bs-img"><img src="https://images.unsplash.com/photo-1600428863637-f5c54b5c4e45?w=200&q=80" alt="" onerror="this.parentNode.textContent='💄'"></div>
+      <h4>Midnight Red Lipstick</h4>
+      <div class="brand">Lumière Beauty</div>
+      <div class="stars">★★★★★</div>
+      <div class="price">€ 28.00</div>
+    </div>
+    <div class="bs-card">
+      <div class="bs-num">02</div>
+      <div class="bs-img" style="font-size:2.5rem">✨</div>
+      <h4>Glow Drops Serum</h4>
+      <div class="brand">Lumière Skin</div>
+      <div class="stars">★★★★★</div>
+      <div class="price">€ 52.00</div>
+    </div>
+    <div class="bs-card">
+      <div class="bs-num">03</div>
+      <div class="bs-img" style="font-size:2.5rem">🌹</div>
+      <h4>Fleur Noir Perfume</h4>
+      <div class="brand">Lumière Fragrance</div>
+      <div class="stars">★★★★★</div>
+      <div class="price">€ 125.00</div>
+    </div>
+    <div class="bs-card">
+      <div class="bs-num">04</div>
+      <div class="bs-img" style="font-size:2.5rem">👁️</div>
+      <h4>Midnight Sky Palette</h4>
+      <div class="brand">Lumière Eyes</div>
+      <div class="stars">★★★★★</div>
+      <div class="price">€ 58.00</div>
+    </div>
+  </div>
+</section>
+
+<!-- RITUAL -->
+<section class="ritual">
+  <div class="ritual-img">
+    <img src="https://images.unsplash.com/photo-1583416750470-965b2707b355?w=700&q=80" alt="Skincare ritual">
+    <div class="ritual-img-overlay"></div>
+  </div>
+  <div class="ritual-content">
+    <span class="stag">Your Daily Ritual</span>
+    <h2 class="stitle">Skincare That<br><em>Actually Works</em></h2>
+    <div class="ritual-steps">
+      <div class="step"><span class="step-num">01</span><div class="step-text"><h5>Cleanse</h5><p>Remove impurities and prep your skin with our gentle micellar cleanser.</p></div></div>
+      <div class="step"><span class="step-num">02</span><div class="step-text"><h5>Treat</h5><p>Apply our targeted serums with active ingredients for your skin concern.</p></div></div>
+      <div class="step"><span class="step-num">03</span><div class="step-text"><h5>Moisturise</h5><p>Lock in hydration with our barrier-strengthening creams and oils.</p></div></div>
+      <div class="step"><span class="step-num">04</span><div class="step-text"><h5>Protect</h5><p>Finish with SPF 50 to shield your skin from UV damage all day.</p></div></div>
+    </div>
+    <a href="#" class="btn-rose" style="display:inline-block">Shop Skincare →</a>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews">
+  <span class="stag">Real Reviews</span>
+  <h2 class="stitle">Women Who Love <em>Lumière</em></h2>
+  <div class="review-grid">
+    <div class="rev-card">
+      <div class="rev-stars">★★★★★</div>
+      <p class="rev-text">"The Velvet Matte Lipstick lasted through dinner, a workout, and everything else. I've never found anything like it — and the colour is absolutely perfect."</p>
+      <div class="rev-author">
+        <div class="rev-av"><img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Sofia"></div>
+        <div><span class="rev-name">Sofia Nikolaou</span><span class="rev-sub">Athens</span><span class="rev-product">re: Velvet Matte Lipstick</span></div>
+      </div>
+    </div>
+    <div class="rev-card">
+      <div class="rev-stars">★★★★★</div>
+      <p class="rev-text">"Rose Oud EDP is the most sophisticated scent I've ever worn. I get compliments every single day. The lasting power is extraordinary — still there 10 hours later."</p>
+      <div class="rev-author">
+        <div class="rev-av"><img src="https://randomuser.me/api/portraits/women/22.jpg" alt="Katerina"></div>
+        <div><span class="rev-name">Katerina Dimos</span><span class="rev-sub">Thessaloniki</span><span class="rev-product">re: Rose Oud EDP</span></div>
+      </div>
+    </div>
+    <div class="rev-card">
+      <div class="rev-stars">★★★★★</div>
+      <p class="rev-text">"The Vitamin C serum transformed my skin in 3 weeks. Dark spots are visibly reduced and my skin glows naturally. I've recommended it to my entire family."</p>
+      <div class="rev-author">
+        <div class="rev-av"><img src="https://randomuser.me/api/portraits/women/61.jpg" alt="Anna"></div>
+        <div><span class="rev-name">Anna Petrakis</span><span class="rev-sub">Piraeus</span><span class="rev-product">re: Vitamin C Serum</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROMO -->
+<div class="promo-banner">
+  <div>
+    <h2>Unlock 15% Off<br>Your First Order</h2>
+    <p>Join 50,000+ beauty lovers. New arrivals, tutorials & exclusive deals every week.</p>
+  </div>
+  <div class="promo-input-wrap">
+    <input type="email" placeholder="Enter your email address">
+    <button>Get My Discount</button>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="fb">
+      <a href="#" class="logo" style="font-family:'Playfair Display',serif;font-size:1.5rem;letter-spacing:0.2em;">LUM<span style="color:var(--gold)">I</span>ÈRE</a>
+      <p>Luxury beauty for every woman. Cruelty-free, vegan-friendly cosmetics, skincare, and fragrances made for real life.</p>
+    </div>
+    <div class="fc"><h5>Shop</h5><ul>
+      <li><a href="#">Makeup</a></li><li><a href="#">Skincare</a></li>
+      <li><a href="#">Fragrance</a></li><li><a href="#">Nails</a></li>
+      <li><a href="#">Gift Sets</a></li><li><a href="#">New In</a></li>
+    </ul></div>
+    <div class="fc"><h5>Help</h5><ul>
+      <li><a href="#">Track Order</a></li><li><a href="#">Returns</a></li>
+      <li><a href="#">Shipping</a></li><li><a href="#">FAQ</a></li>
+      <li><a href="#">Contact Us</a></li>
+    </ul></div>
+    <div class="fc"><h5>Contact</h5><ul>
+      <li><a href="#">📍 Athens, Greece</a></li>
+      <li><a href="#">📞 +30 210 000 0000</a></li>
+      <li><a href="#">✉️ hello@lumiere.gr</a></li>
+      <li><a href="#">Instagram</a></li>
+      <li><a href="#">TikTok</a></li>
+    </ul></div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Lumière Beauty. All rights reserved.</span>
+    <span>Privacy · Terms · Cookies · Accessibility</span>
+  </div>
+</footer>
+
+<script>
+  // Particles
+  const container = document.getElementById('particles');
+  for (let i = 0; i < 20; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const size = Math.random() * 4 + 2;
+    p.style.cssText = `width:${size}px;height:${size}px;left:${Math.random()*100}%;animation-duration:${Math.random()*15+10}s;animation-delay:${Math.random()*10}s;`;
+    container.appendChild(p);
+  }
+
+  // Cart
+  function addToCart(btn) {
+    btn.textContent = '✓ Added!';
+    btn.style.background = 'var(--gold)';
+    setTimeout(() => { btn.textContent = 'Quick Add'; btn.style.background = ''; }, 1800);
+  }
+
+  // Category pills
+  document.querySelectorAll('.cat-pill').forEach(pill => {
+    pill.addEventListener('click', () => {
+      document.querySelectorAll('.cat-pill').forEach(p => p.classList.remove('active'));
+      pill.classList.add('active');
+    });
+  });
+
+  // Scroll reveal
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting) { e.target.style.animation = 'fadeUp 0.7s ease forwards'; e.target.style.opacity='0'; setTimeout(()=>e.target.style.opacity='',50); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.prod-card, .rev-card, .bs-card').forEach(el => { el.style.opacity='0'; obs.observe(el); });
+</script>
+</body>
+</html>
